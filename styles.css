@@ -953,7 +953,7 @@ section { padding: 5rem 0; }
   background: rgba(4,9,26,.8);
   backdrop-filter: blur(4px);
   border: 1px solid var(--bg-700);
-  color: var(--accent-400);
+  color: var(--sonic-bright, #1e90ff);
   font-size: 0.75rem;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
