@@ -1595,7 +1595,7 @@ main > section.bg-alt:not(#hero) { background: rgba(0,0,0,.68); }
   border-radius: 1rem;
   background: var(--bg-900);
 }
-.workflow-title { color: var(--sonic-bright, #1e90ff); font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.2; text-align: center; }
+.workflow-title { color: #fff; font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.2; text-align: center; }
 .workflow-window:focus-visible { outline: 2px solid var(--sonic-bright, #1e90ff); outline-offset: 2px; }
 .workflow-window { grid-column: 1 / -1; min-width: 0; overflow: clip; }
 .workflow-track { display: flex; width: max-content; animation: workflow-scroll 85s linear infinite; }
