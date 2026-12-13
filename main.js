@@ -227,11 +227,30 @@ function renderHardSkills() {
 function renderSoftSkills() {
   const grid = document.getElementById("soft-skills-grid");
   if (!grid) return;
-  grid.innerHTML = SOFT_SKILLS.map(s => `
-    <div class="soft-skill-item">
-      <div class="soft-skill-icon"><i class="${s.icon}"></i></div>
-      <span>${s.label}</span>
-    </div>`).join("");
+  const items = SOFT_SKILLS.map(s => `
+    <li class="soft-skill-step">
+      <div class="soft-skill-item">
+        <div class="soft-skill-icon" aria-hidden="true"><i class="${s.icon}"></i></div>
+        <span>${s.label}</span>
+      </div>
+      <span class="workflow-arrow soft-skill-arrow" aria-hidden="true">→</span>
+    </li>`).join("");
+  grid.classList.add("soft-skills-marquee");
+  grid.setAttribute("tabindex", "0");
+  grid.setAttribute("role", "region");
+  grid.setAttribute("aria-label", "Soft Skills");
+  grid.innerHTML = `<div class="soft-skills-track">
+    <ul class="soft-skills-list" role="list">${items}</ul>
+    <ul class="soft-skills-list soft-skills-copy" aria-hidden="true">${items}</ul>
+  </div>`;
+
+  let resumeTimer;
+  grid.addEventListener("click", () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.clearTimeout(resumeTimer);
+    grid.classList.add("is-tap-paused");
+    resumeTimer = window.setTimeout(() => grid.classList.remove("is-tap-paused"), 2000);
+  });
 }
 
 function renderExperience() {

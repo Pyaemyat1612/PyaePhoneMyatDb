@@ -2252,3 +2252,40 @@ i.text-primary, .badge-primary > i {
   scrollbar-color: transparent transparent;
 }
 #skills .hard-overview-dialog-list::-webkit-scrollbar { display: none; }
+
+/* Scroll the original Soft Skills cards in a seamless, Workflow-style row. */
+.soft-skills-grid.soft-skills-marquee {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+.soft-skills-marquee:focus-visible {
+  outline: 2px solid var(--sonic-bright, #1e90ff);
+  outline-offset: 3px;
+}
+.soft-skills-track { display: flex; width: max-content; animation: workflow-scroll 39s linear infinite; }
+.soft-skills-marquee.is-tap-paused .soft-skills-track,
+.soft-skills-marquee:focus-visible .soft-skills-track { animation-play-state: paused; }
+.soft-skills-list { display: flex; flex: none; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.soft-skill-step { display: flex; flex: none; align-items: stretch; }
+.soft-skill-step .soft-skill-item {
+  box-sizing: border-box;
+  width: min(13rem, 62vw);
+  flex: 0 0 auto;
+  justify-content: center;
+  align-items: center;
+}
+.soft-skill-step .soft-skill-icon { flex-shrink: 0; margin-bottom: .4rem; }
+.soft-skill-arrow { display: grid; align-items: center; margin-inline: .65rem; }
+@media (prefers-reduced-motion: reduce) {
+  .soft-skills-track { width: 100%; animation: none; }
+  .soft-skills-list:not(.soft-skills-copy) {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .75rem;
+  }
+  .soft-skills-copy, .soft-skill-arrow { display: none; }
+  .soft-skill-step .soft-skill-item { width: 100%; }
+}
