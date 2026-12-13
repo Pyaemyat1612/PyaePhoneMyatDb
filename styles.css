@@ -2268,7 +2268,7 @@ i.text-primary, .badge-primary > i {
 .soft-skills-marquee.is-tap-paused .soft-skills-track,
 .soft-skills-marquee:focus-visible .soft-skills-track { animation-play-state: paused; }
 .soft-skills-list { display: flex; flex: none; align-items: stretch; margin: 0; padding: 0; list-style: none; }
-.soft-skill-step { display: flex; flex: none; align-items: stretch; }
+.soft-skill-step { display: flex; flex: none; align-items: stretch; padding-inline-end: .75rem; }
 .soft-skill-step .soft-skill-item {
   box-sizing: border-box;
   width: min(13rem, 62vw);
@@ -2277,7 +2277,6 @@ i.text-primary, .badge-primary > i {
   align-items: center;
 }
 .soft-skill-step .soft-skill-icon { flex-shrink: 0; margin-bottom: .4rem; }
-.soft-skill-arrow { display: grid; align-items: center; margin-inline: .65rem; }
 @media (prefers-reduced-motion: reduce) {
   .soft-skills-track { width: 100%; animation: none; }
   .soft-skills-list:not(.soft-skills-copy) {
@@ -2286,6 +2285,7 @@ i.text-primary, .badge-primary > i {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: .75rem;
   }
-  .soft-skills-copy, .soft-skill-arrow { display: none; }
+  .soft-skills-copy { display: none; }
+  .soft-skill-step { padding-inline-end: 0; }
   .soft-skill-step .soft-skill-item { width: 100%; }
 }

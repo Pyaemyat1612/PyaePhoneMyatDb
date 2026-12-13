@@ -233,7 +233,6 @@ function renderSoftSkills() {
         <div class="soft-skill-icon" aria-hidden="true"><i class="${s.icon}"></i></div>
         <span>${s.label}</span>
       </div>
-      <span class="workflow-arrow soft-skill-arrow" aria-hidden="true">→</span>
     </li>`).join("");
   grid.classList.add("soft-skills-marquee");
   grid.setAttribute("tabindex", "0");
