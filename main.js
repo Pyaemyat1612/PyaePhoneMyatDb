@@ -192,7 +192,7 @@ const CERTIFICATES = [
 ];
 
 const EDUCATION = [
-  { icon: "ri-building-line", title: "ABE Level 4 in Business Administration",           school: "UK Pathway"                  },
+  { icon: "ri-building-line", title: "ABE Level 4 in Business Administration",           school: "UK Pathway", status: "In progress" },
   { icon: "ri-medal-line",    title: "Professional Diploma in Digital Business", school: "Strategy First International College · Batch 4", status: "In progress" },
   { icon: "ri-medal-line",    title: "Professional Diploma in Marketing and Brand Management (Distinction)", school: "Strategy First International College · 2026" },
   { icon: "ri-award-line",    title: "Diploma in Digital Marketing Strategy & Advertising", school: "National Management Academy" },
