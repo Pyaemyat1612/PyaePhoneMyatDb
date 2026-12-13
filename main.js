@@ -56,9 +56,9 @@ const SOFT_SKILLS = [
 
 const EXPERIENCE = [
   {
-    role: "Founder of Hydrogen Company",
+    role: "Founder of Hydrogen Company ( Business &amp; Digital Solution )",
     current: true,
-    desc: "All-in-One Business & Digital Solutions",
+    desc: "Leading Hydrogen to empower businesses through strategic branding, data-driven marketing, innovative digital technologies, intelligent business systems, and sustainable growth solutions.",
   },
   {
     role: "Brand and Marketing Manager",
