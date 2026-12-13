@@ -56,6 +56,11 @@ const SOFT_SKILLS = [
 
 const EXPERIENCE = [
   {
+    role: "Founder of Hydrogen Company",
+    current: true,
+    desc: "All-in-One Business & Digital Solutions",
+  },
+  {
     role: "Brand and Marketing Manager",
     company: "Flyover Design & Construction Co.,ltd",
     period: "April 2026 — December 2026",
@@ -241,10 +246,10 @@ function renderExperience() {
         <div class="timeline-card-top">
           <div>
             <p class="timeline-role">${e.role}</p>
-            <p class="timeline-company">${e.company}</p>
+            ${e.company ? `<p class="timeline-company">${e.company}</p>` : ""}
           </div>
           <div class="timeline-meta">
-            <span class="timeline-period">${e.period}</span>
+            ${e.period ? `<span class="timeline-period">${e.period}</span>` : ""}
             ${e.current ? '<span class="timeline-current">Current</span>' : ""}
           </div>
         </div>
