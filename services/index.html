@@ -104,6 +104,19 @@
     @media (max-width: 540px) {
       .catalog-service-dialog dl, .catalog-service-benefits { grid-template-columns: minmax(0, 1fr); }
     }
+
+    .catalog .catalog-service-models { margin-bottom: .65rem; }
+    .catalog .catalog-service-models .workflow-title { font-size: clamp(1.25rem, 3vw, 1.6rem); text-align: center; }
+    .catalog-service-models .workflow-read { text-decoration: none; }
+    .catalog-service-models .workflow-track { animation-duration: 44s; }
+    .catalog-service-models .workflow-window:has(:focus-visible),
+    .catalog-service-models .workflow-window:focus-visible { overflow-x: auto; }
+    .catalog-service-models .workflow-window:has(:focus-visible) .workflow-track,
+    .catalog-service-models .workflow-window:focus-visible .workflow-track { animation: none; }
+    .catalog-service-models .workflow-window:has(:focus-visible) .workflow-copy,
+    .catalog-service-models .workflow-window:focus-visible .workflow-copy { display: none; }
+    .catalog-service-model-detail [lang="my"] { line-height: 1.9; }
+    .catalog-service-model-detail .workflow-dialog-next[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -132,6 +145,35 @@
           </div>
         </div>
     </header>
+    <section class="workflow-panel catalog-service-models" id="service-models" aria-labelledby="service-models-title">
+      <h2 class="workflow-title" id="service-models-title">Service Models</h2>
+      <div class="workflow-window" tabindex="0" aria-label="Service models">
+        <div class="workflow-track">
+          <ul class="workflow-list" role="list">
+            <li><button class="workflow-read" type="button" data-model="0" aria-haspopup="dialog" aria-controls="service-model-detail">Project-Based Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="1" aria-haspopup="dialog" aria-controls="service-model-detail">Monthly Retainer Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="2" aria-haspopup="dialog" aria-controls="service-model-detail">Subscription-Based Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="3" aria-haspopup="dialog" aria-controls="service-model-detail">Consulting Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="4" aria-haspopup="dialog" aria-controls="service-model-detail">Managed Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="5" aria-haspopup="dialog" aria-controls="service-model-detail">Outsourcing Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="6" aria-haspopup="dialog" aria-controls="service-model-detail">Custom Solutions</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="7" aria-haspopup="dialog" aria-controls="service-model-detail">Maintenance &amp; Support</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="8" aria-haspopup="dialog" aria-controls="service-model-detail">Training Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+          </ul>
+          <ul class="workflow-list workflow-copy" role="list" aria-hidden="true">
+            <li><button class="workflow-read" type="button" data-model="0" tabindex="-1">Project-Based Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="1" tabindex="-1">Monthly Retainer Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="2" tabindex="-1">Subscription-Based Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="3" tabindex="-1">Consulting Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="4" tabindex="-1">Managed Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="5" tabindex="-1">Outsourcing Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="6" tabindex="-1">Custom Solutions</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="7" tabindex="-1">Maintenance &amp; Support</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+            <li><button class="workflow-read" type="button" data-model="8" tabindex="-1">Training Services</button><span class="workflow-arrow" aria-hidden="true">→</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <nav class="catalog-nav" aria-label="Jump to a service division">
         <a href="#division-a">Division A</a>
         <a href="#division-b">Division B</a>
@@ -375,6 +417,93 @@
       dialog.addEventListener('click', (event) => {
         if (pointerStartedOutside && event.target === dialog) closeDetails();
         pointerStartedOutside = false;
+      });
+    })();
+  </script>
+  <dialog class="workflow-dialog catalog-service-dialog catalog-service-model-detail" id="service-model-detail" aria-labelledby="service-model-detail-title" aria-describedby="service-model-description">
+    <div class="workflow-dialog-content catalog-service-scroll">
+      <button type="button" class="workflow-dialog-close" aria-label="Close service model" autofocus>×</button>
+      <h2 id="service-model-detail-title"></h2>
+      <p id="service-model-description" lang="my"></p>
+      <div class="workflow-dialog-next">
+        <button type="button" class="workflow-dialog-next-button"><span class="catalog-next-model"></span><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const models = [["Project-Based Services","Project တစ်ခုချင်းအလိုက် ဝန်ဆောင်မှုပေးခြင်း"],["Monthly Retainer Services","လစဉ်ကြေးဖြင့် ဝန်ဆောင်မှုပေးခြင်း"],["Subscription-Based Services","Software နှင့် System အသုံးပြုခ ကောက်ခံခြင်း"],["Consulting Services","အကြံပေးဝန်ဆောင်မှု"],["Managed Services","လုပ်ငန်းကဏ္ဍတစ်ခုကို တာဝန်ယူစီမံပေးခြင်း"],["Outsourcing Services","ပြင်ပကျွမ်းကျင်အဖွဲ့အဖြစ် ဝန်ဆောင်မှုပေးခြင်း"],["Custom Solutions","ဖောက်သည်လိုအပ်ချက်အလိုက် စိတ်ကြိုက်တည်ဆောက်ပေးခြင်း"],["Maintenance & Support","ရေရှည်ထိန်းသိမ်းမှုနှင့် နည်းပညာအထောက်အပံ့"],["Training Services","သင်တန်းနှင့် လုပ်ငန်းခွင်လေ့ကျင့်သင်ကြားပေးခြင်း"]];
+      const panel = document.querySelector('#service-models');
+      const dialog = document.querySelector('#service-model-detail');
+      const title = dialog.querySelector('h2');
+      const description = dialog.querySelector('#service-model-description');
+      const close = dialog.querySelector('.workflow-dialog-close');
+      const next = dialog.querySelector('.workflow-dialog-next-button');
+      const nextLabel = next.querySelector('.catalog-next-model');
+      const scroll = dialog.querySelector('.catalog-service-scroll');
+      let current, resumeTimer, closeTimer, outsideStart, copyOrigin;
+
+      function pauseBriefly() {
+        panel.classList.add('is-tap-paused');
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => panel.classList.remove('is-tap-paused'), 2000);
+      }
+
+      function showModel(index) {
+        current = index;
+        title.textContent = models[index][0];
+        description.textContent = models[index][1];
+        next.parentElement.hidden = index + 1 === models.length;
+        nextLabel.textContent = models[index + 1]?.[0] || '';
+        if (!dialog.open) dialog.showModal();
+        scroll.scrollTop = 0;
+      }
+
+      function finishClose() {
+        clearTimeout(closeTimer);
+        dialog.close();
+        dialog.classList.remove('is-closing');
+        if (copyOrigin) panel.querySelector('.workflow-window').focus({ preventScroll: true });
+      }
+
+      function closeModel() {
+        if (!dialog.open || dialog.classList.contains('is-closing')) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finishClose();
+        dialog.classList.add('is-closing');
+        closeTimer = setTimeout(finishClose, 225);
+      }
+
+      panel.addEventListener('pointerdown', (event) => {
+        pauseBriefly();
+        if (event.target.closest('.workflow-copy button')) event.preventDefault();
+      });
+      panel.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-model]');
+        if (!button) return;
+        copyOrigin = Boolean(button.closest('.workflow-copy'));
+        showModel(Number(button.dataset.model));
+      });
+      next.addEventListener('click', () => {
+        if (current + 1 < models.length && !dialog.classList.contains('is-closing')) {
+          showModel(current + 1);
+          if (next.parentElement.hidden) close.focus();
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof scroll.animate === 'function') {
+            scroll.animate([{opacity: .35, transform: 'scale(.98)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 170, easing: 'ease-out'});
+          }
+        }
+      });
+      close.addEventListener('click', closeModel);
+      dialog.addEventListener('animationend', (event) => {
+        if (event.target === dialog && event.animationName === 'workflow-dialog-out') finishClose();
+      });
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeModel();
+      });
+      dialog.addEventListener('pointerdown', (event) => { outsideStart = event.target === dialog; });
+      dialog.addEventListener('click', (event) => {
+        if (outsideStart && event.target === dialog) closeModel();
+        outsideStart = false;
       });
     })();
   </script>
