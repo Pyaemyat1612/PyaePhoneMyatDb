@@ -82,10 +82,9 @@
     @media (min-width: 960px) {
       #hydrogen-services .hydrogen-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    .hydrogen-service-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 1.3rem 0 0; padding: 1rem .3rem; border-top: 1px solid #26364c; border-radius: 0 0 .85rem .85rem; background: rgba(11,17,25,.72); text-align: center; }
-    .hydrogen-service-stats div { display: flex; flex-direction: column-reverse; gap: .15rem; }
-    .hydrogen-service-stats dd { margin: 0; color: #1e90ff; font-weight: 700; font-size: clamp(1.55rem,5vw,2.35rem); font-variant-numeric: tabular-nums; }
-    .hydrogen-service-stats dt { color: var(--fg-300); font-size: clamp(.74rem,2.5vw,.96rem); }
+    #hydrogen-services .hydrogen-service-stats { margin: 1.3rem 0 0; }
+    #hydrogen-services .hydrogen-service-stats .stat-icon { background: transparent; color: #518ac4; }
+    #hydrogen-services .hydrogen-service-stats .stat-label { font-size: clamp(.72rem, 2.65vw, 1rem); }
     .hydrogen-service-actions { margin-top: 1.15rem; text-align: center; }
     .hydrogen-service-actions .btn { min-height: 44px; white-space: normal; text-align: center; }
   </style>
@@ -1077,11 +1076,23 @@
             <p class="hydrogen-service-count">3 Service Categories</p>
           </article>
         </div>
-        <dl class="hydrogen-service-stats" aria-label="Hydrogen service portfolio at a glance">
-          <div><dt>Divisions</dt><dd>06</dd></div>
-          <div><dt>Categories</dt><dd>30</dd></div>
-          <div><dt>Service Items</dt><dd>317</dd></div>
-        </dl>
+        <div class="stats-grid hydrogen-service-stats" role="group" aria-label="Hydrogen service portfolio at a glance">
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v5m-7 3v-3h14v3"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg></div>
+            <p class="stat-num">06</p>
+            <p class="stat-label">Divisions</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+            <p class="stat-num">30</p>
+            <p class="stat-label">Categories</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></div>
+            <p class="stat-num">317</p>
+            <p class="stat-label">Service Items</p>
+          </div>
+        </div>
         <div class="hydrogen-service-actions">
           <a class="btn btn-primary" href="services/">Views More Categories &amp; Services</a>
         </div>
