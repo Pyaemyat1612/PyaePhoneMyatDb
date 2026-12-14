@@ -34,6 +34,16 @@
       scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
     }
     #hydrogen-founder .timeline-card { background: transparent; }
+    #hydrogen-founder .timeline-card-top { min-inline-size: 0; }
+    #hydrogen-founder-title { container-type: inline-size; inline-size: 100%; }
+    #hydrogen-founder-title .founder-agency {
+      display: block;
+      margin-block-start: .15em;
+      font-size: .625rem;
+      font-size: min(.94rem, 3.65cqi);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -971,7 +981,7 @@
             </div>
             <div class="timeline-card">
               <div class="timeline-card-top">
-                <h2 class="timeline-role" id="hydrogen-founder-title">Founder of Hydrogen Company ( Business &amp; Digital Solution )</h2>
+                <h2 class="timeline-role" id="hydrogen-founder-title">Founder of Hydrogen Company <span class="founder-agency">( All in One Business &amp; Digital Solutions Agency )</span></h2>
                 <div class="timeline-meta">
                   <span class="timeline-current">Current</span>
                 </div>
