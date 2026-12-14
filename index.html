@@ -13,8 +13,20 @@
   <style>
     #site-header .logo-name { color: #fff; line-height: 1.15; white-space: nowrap; }
     #site-header .logo-name .logo-accent { color: #1e90ff; white-space: nowrap; }
-    @media (max-width: 390px) {
-      #site-header .logo-name .logo-accent { display: block; margin-top: .15rem; font-size: .8em; }
+    @media (max-width: 380px) {
+      #site-header .logo-name { font-size: clamp(.78rem, 4.25vw, 1.02rem); }
+    }
+    @media (min-width: 960px) {
+      #site-header .main-nav { flex: 1; justify-content: flex-end; }
+      #site-header .nav-contact {
+        margin-left: auto;
+        background: var(--primary-500);
+        border-radius: .625rem;
+        color: #fff;
+        padding-inline: 1rem;
+      }
+      #site-header .nav-contact:hover,
+      #site-header .nav-contact:focus-visible { background: var(--primary-600); color: #fff; }
     }
   </style>
 </head>
@@ -123,8 +135,8 @@
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#certificates">Certificates</a>
+        <a href="#contact" class="nav-contact">Contact</a>
       </nav>
-      <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-controls="main-nav" aria-expanded="false">
         <i class="ri-menu-line"></i>
       </button>
