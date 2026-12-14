@@ -82,6 +82,12 @@
     @media (min-width: 960px) {
       #hydrogen-services .hydrogen-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+    .hydrogen-service-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 1.3rem 0 0; padding: 1rem .3rem; border-top: 1px solid #26364c; border-radius: 0 0 .85rem .85rem; background: rgba(11,17,25,.72); text-align: center; }
+    .hydrogen-service-stats div { display: flex; flex-direction: column-reverse; gap: .15rem; }
+    .hydrogen-service-stats dd { margin: 0; color: #1e90ff; font-weight: 700; font-size: clamp(1.55rem,5vw,2.35rem); font-variant-numeric: tabular-nums; }
+    .hydrogen-service-stats dt { color: var(--fg-300); font-size: clamp(.74rem,2.5vw,.96rem); }
+    .hydrogen-service-actions { margin-top: 1.15rem; text-align: center; }
+    .hydrogen-service-actions .btn { min-height: 44px; white-space: normal; text-align: center; }
   </style>
 </head>
 <body>
@@ -1070,6 +1076,14 @@
             <h3>Digital Transformation &amp; Professional Solutions</h3>
             <p class="hydrogen-service-count">3 Service Categories</p>
           </article>
+        </div>
+        <dl class="hydrogen-service-stats" aria-label="Hydrogen service portfolio at a glance">
+          <div><dt>Divisions</dt><dd>06</dd></div>
+          <div><dt>Categories</dt><dd>30</dd></div>
+          <div><dt>Service Items</dt><dd>317</dd></div>
+        </dl>
+        <div class="hydrogen-service-actions">
+          <a class="btn btn-primary" href="services/">Views More Categories &amp; Services</a>
         </div>
       </div>
     </section>
