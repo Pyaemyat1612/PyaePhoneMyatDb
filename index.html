@@ -104,6 +104,13 @@
       #main-nav .nav-services { display: none; }
     }
   </style>
+  <style>
+    #wechat-contact { display: none; scroll-margin-top: 6rem; }
+    #wechat-contact:target { display: grid; justify-items: start; gap: .45rem; margin-top: .65rem; }
+    #wechat-contact-id { overflow-wrap: anywhere; }
+    #wechat-copy-id[hidden] { display: none; }
+    #wechat-copy-status:empty { display: none; }
+  </style>
 </head>
 <body>
   <div class="wallpaper" aria-hidden="true">
@@ -1248,7 +1255,13 @@
               <div class="contact-icon"><i class="ri-wechat-line" aria-hidden="true"></i></div>
               <div>
                 <p class="contact-label">WeChat</p>
-                <p class="contact-value">wxid_jcwrrak1ggf622</p>
+                <a class="contact-value" href="#wechat-contact" aria-label="Pyae Phone Myat on WeChat">Pyae Phone Myat</a>
+                <div id="wechat-contact">
+                  <p>In WeChat, go to <strong>+ → Add Contacts</strong> and try this ID:</p>
+                  <p><code id="wechat-contact-id">wxid_jcwrrak1ggf622</code></p>
+                  <button type="button" class="btn btn-secondary btn-sm" id="wechat-copy-id" hidden>Copy WeChat ID</button>
+                  <p id="wechat-copy-status" role="status"></p>
+                </div>
               </div>
             </div>
             <div class="contact-item">
@@ -1293,5 +1306,21 @@
   </footer>
 
   <script src="main.js?v=soft-skills-motion-v2"></script>
+  <script>
+    (() => {
+      const button = document.getElementById('wechat-copy-id');
+      const status = document.getElementById('wechat-copy-status');
+      if (!navigator.clipboard?.writeText) return;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('wechat-contact-id').textContent);
+          status.textContent = 'WeChat ID copied.';
+        } catch {
+          status.textContent = 'Select and copy the ID above.';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
