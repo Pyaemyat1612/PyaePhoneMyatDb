@@ -87,6 +87,19 @@
     #hydrogen-services .hydrogen-service-stats .stat-label { font-size: clamp(.72rem, 2.65vw, 1rem); }
     .hydrogen-service-actions { margin-top: 1.15rem; text-align: center; }
     .hydrogen-service-actions .btn { min-height: 44px; white-space: normal; text-align: center; }
+    #hydrogen-services .hydrogen-service-card { position: relative; background: transparent; border: 1px solid rgba(30,144,255,.35); }
+    @supports (mask-composite: exclude) {
+      #hydrogen-services .hydrogen-service-card { border-color: transparent; }
+      #hydrogen-services .hydrogen-service-card::after {
+        content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+        background: conic-gradient(from var(--portfolio-card-neon-angle), rgba(30,144,255,.27) 0deg 285deg, #1e90ff 342deg, #9be1ff 351deg, rgba(30,144,255,.27) 360deg);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+        animation: portfolio-card-neon-lap 8.5s linear infinite;
+      }
+      #hydrogen-services .hydrogen-service-card:nth-child(even)::after { animation-delay: -2.8s; }
+      @media (prefers-reduced-motion: reduce) { #hydrogen-services .hydrogen-service-card::after { animation: none; background: rgba(30,144,255,.46); } }
+      @media (forced-colors: active) { #hydrogen-services .hydrogen-service-card { border-color: CanvasText; } #hydrogen-services .hydrogen-service-card::after { display: none; } }
+    }
   </style>
 </head>
 <body>
