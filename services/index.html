@@ -7,12 +7,10 @@
   <meta name="description" content="Explore six Hydrogen divisions, 30 categories, and 317 service items in the Services &amp; Business Solutions index.">
   <link rel="stylesheet" href="../styles.css?v=project-sonic-badges-v1">
   <style>
-    .hydrogen-service-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 1.3rem 0 0; padding: 1rem .3rem; border-top: 1px solid #26364c; border-radius: 0 0 .85rem .85rem; background: rgba(11,17,25,.72); text-align: center; }
-    .hydrogen-service-stats div { display: flex; flex-direction: column-reverse; gap: .15rem; }
-    .hydrogen-service-stats dd { margin: 0; color: #1e90ff; font-weight: 700; font-size: clamp(1.55rem,5vw,2.35rem); font-variant-numeric: tabular-nums; }
-    .hydrogen-service-stats dt { color: var(--fg-300); font-size: clamp(.74rem,2.5vw,.96rem); }
-    .hydrogen-service-actions { margin-top: 1.15rem; text-align: center; }
-    .hydrogen-service-actions .btn { min-height: 44px; white-space: normal; text-align: center; }
+    .catalog .hydrogen-service-stats { margin: 1.3rem 0 0; }
+    .catalog .hydrogen-service-stats .stat-icon { background: transparent; color: #518ac4; }
+    .catalog .hydrogen-service-stats .stat-num { color: var(--fg-50); margin: 0; }
+    .catalog .hydrogen-service-stats .stat-label { margin-top: .1rem; font-size: clamp(.72rem, 2.65vw, 1rem); }
     .catalog { max-width: 70rem; margin: auto; padding: clamp(1rem,4vw,3rem); }
     .catalog-header { padding: 1rem 0 2rem; }
     .catalog h1 { margin-top: 1.4rem; font: 700 clamp(1.9rem,5.6vw,3.5rem)/1.15 var(--font-heading); color: #fff; }
@@ -22,7 +20,7 @@
     .catalog-nav { display: flex; gap: .5rem; flex-wrap: wrap; padding: .75rem 0 1rem; }
     .catalog-nav a { padding: .6rem .8rem; border: 1px solid #314661; border-radius: .65rem; color: #a0d1ff; }
     .catalog a:focus-visible, .catalog summary:focus-visible { outline: 2px solid #78c2ff; outline-offset: 3px; }
-    .catalog-division { padding: 1.5rem 0; border-top: 1px solid #26364c; scroll-margin-top: 1rem; }
+    .catalog-division { margin-block: 1rem; padding: clamp(1rem, 3vw, 1.65rem); border-radius: 1rem; scroll-margin-top: 1rem; }
     .catalog-division h2 { font: 700 clamp(1.25rem,3vw,1.85rem)/1.3 var(--font-heading); color: #fff; }
     .catalog-categories { display: grid; gap: .55rem; margin-top: .8rem; }
     .catalog-category { min-width: 0; border: 1px solid #263b54; border-radius: .8rem; background: rgba(18,26,40,.88); }
@@ -38,6 +36,19 @@
       .catalog-category summary { grid-template-columns: auto minmax(0,1fr); gap: .25rem .55rem; }
       .catalog-category .count { grid-column: 2; }
     }
+    .catalog .catalog-division { position: relative; background: transparent; border: 1px solid rgba(30,144,255,.35); }
+    @supports (mask-composite: exclude) {
+      .catalog .catalog-division { border-color: transparent; }
+      .catalog .catalog-division::after {
+        content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+        background: conic-gradient(from var(--portfolio-card-neon-angle), rgba(30,144,255,.27) 0deg 285deg, #1e90ff 342deg, #9be1ff 351deg, rgba(30,144,255,.27) 360deg);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+        animation: portfolio-card-neon-lap 8.5s linear infinite;
+      }
+      .catalog .catalog-division:nth-child(even)::after { animation-delay: -2.8s; }
+      @media (prefers-reduced-motion: reduce) { .catalog .catalog-division::after { animation: none; background: rgba(30,144,255,.46); } }
+      @media (forced-colors: active) { .catalog .catalog-division { border-color: CanvasText; } .catalog .catalog-division::after { display: none; } }
+    }
   </style>
 </head>
 <body>
@@ -46,11 +57,23 @@
       <a class="btn btn-secondary btn-sm" href="../#hydrogen-services">Back to Portfolio</a>
       <h1>Services &amp; Business <span>Solutions</span></h1>
       <p>Explore Hydrogen’s service catalog. Select a category to see its services.</p>
-      <dl class="hydrogen-service-stats" aria-label="Hydrogen service portfolio at a glance">
-          <div><dt>Divisions</dt><dd>06</dd></div>
-          <div><dt>Categories</dt><dd>30</dd></div>
-          <div><dt>Service Items</dt><dd>317</dd></div>
-        </dl>
+      <div class="stats-grid hydrogen-service-stats" role="group" aria-label="Hydrogen service portfolio at a glance">
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v5m-7 3v-3h14v3"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg></div>
+            <p class="stat-num">06</p>
+            <p class="stat-label">Divisions</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+            <p class="stat-num">30</p>
+            <p class="stat-label">Categories</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></div>
+            <p class="stat-num">317</p>
+            <p class="stat-label">Service Items</p>
+          </div>
+        </div>
     </header>
     <nav class="catalog-nav" aria-label="Jump to a service division">
         <a href="#division-a">Division A</a>
