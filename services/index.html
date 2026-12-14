@@ -116,7 +116,10 @@
     .catalog-service-models .workflow-window:has(:focus-visible) .workflow-copy,
     .catalog-service-models .workflow-window:focus-visible .workflow-copy { display: none; }
     .catalog-service-model-detail [lang="my"] { line-height: 1.9; }
-    .catalog-service-model-detail .workflow-dialog-next[hidden] { display: none; }
+    .catalog #service-models-title, .catalog-service-model-detail #service-model-detail-title { color: #fff; }
+    @media (forced-colors: active) {
+      .catalog #service-models-title, .catalog-service-model-detail #service-model-detail-title { color: CanvasText; }
+    }
   </style>
 </head>
 <body>
@@ -453,8 +456,7 @@
         current = index;
         title.textContent = models[index][0];
         description.textContent = models[index][1];
-        next.parentElement.hidden = index + 1 === models.length;
-        nextLabel.textContent = models[index + 1]?.[0] || '';
+        nextLabel.textContent = models[(index + 1) % models.length][0];
         if (!dialog.open) dialog.showModal();
         scroll.scrollTop = 0;
       }
@@ -484,9 +486,8 @@
         showModel(Number(button.dataset.model));
       });
       next.addEventListener('click', () => {
-        if (current + 1 < models.length && !dialog.classList.contains('is-closing')) {
-          showModel(current + 1);
-          if (next.parentElement.hidden) close.focus();
+        if (!dialog.classList.contains('is-closing')) {
+          showModel((current + 1) % models.length);
           if (!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof scroll.animate === 'function') {
             scroll.animate([{opacity: .35, transform: 'scale(.98)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 170, easing: 'ease-out'});
           }
