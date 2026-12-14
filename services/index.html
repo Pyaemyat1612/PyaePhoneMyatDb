@@ -64,6 +64,46 @@
       @media (prefers-reduced-motion: reduce) { .catalog :is(.catalog-division, .catalog-category, .catalog-category li)::after { animation: none; background: rgba(30,144,255,.46); } }
       @media (forced-colors: active) { .catalog :is(.catalog-division, .catalog-category, .catalog-category li) { border-color: CanvasText; } .catalog :is(.catalog-division, .catalog-category, .catalog-category li)::after { display: none; } }
     }
+
+    .catalog .catalog-service-trigger-row { padding: 0; }
+    .catalog .catalog-service-trigger-row::before { inset-block-start: calc(22px - .16rem); transform: none; }
+    .catalog-service-trigger {
+      display: block; width: 100%; min-height: 44px; padding: .45rem .65rem .45rem 1.45rem;
+      border: 0; border-radius: inherit; background: transparent; color: inherit;
+      font: inherit; text-align: start; cursor: pointer;
+    }
+    .catalog-service-trigger:focus-visible { outline: 2px solid #78c2ff; outline-offset: 2px; }
+    .catalog-service-trigger:active { background: rgba(30,144,255,.12); }
+    @media (hover: hover) { .catalog-service-trigger:hover { background: rgba(30,144,255,.12); } }
+    dialog.catalog-service-dialog {
+      width: min(44rem, calc(100% - 1.5rem)); max-height: none;
+      overflow: hidden;
+    }
+    .catalog-service-dialog .catalog-service-scroll {
+      max-height: calc(100vh - 2.5rem); max-height: calc(100dvh - 2.5rem);
+      overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
+      padding: clamp(1rem, 4vw, 1.5rem); overflow-wrap: anywhere;
+    }
+    .catalog-service-scroll::-webkit-scrollbar { display: none; }
+    .catalog-service-dialog h2 { line-height: 1.25; }
+    .catalog-service-dialog h3 { margin: 1.2rem 0 .5rem; color: var(--fg-50); font-size: 1rem; }
+    .catalog-service-dialog dl, .catalog-service-benefits {
+      display: grid; gap: .55rem 1.4rem; grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .catalog-service-dialog dl { margin: 1rem 0 0; }
+    .catalog-service-dialog dt { font-size: .8rem; font-weight: 600; color: var(--fg-300); }
+    .catalog-service-dialog dd { margin: .13rem 0 0; color: var(--fg-50); }
+    .catalog-service-dialog p { margin-top: 0; }
+    .catalog-service-benefits { margin: 0; padding-inline-start: 1.15rem; list-style: disc; }
+    .catalog-service-benefits li::marker { color: #1e90ff; }
+    html:has(.catalog-service-dialog[open]) { overflow: hidden; }
+    @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+      .catalog-service-dialog[open] { border-color: transparent; }
+      @media (forced-colors: active) { .catalog-service-dialog[open] { border-color: CanvasText; } }
+    }
+    @media (max-width: 540px) {
+      .catalog-service-dialog dl, .catalog-service-benefits { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -106,7 +146,7 @@
         <div class="catalog-categories">
           <details class="catalog-category">
             <summary><span class="number">01</span><span>Business Strategy &amp; Consulting</span><span class="count">9 services</span></summary>
-            <ul role="list"><li>Business Model Development</li><li>Business Plan Development</li><li>Corporate Strategy</li><li>Strategic Management</li><li>Business Growth Strategy</li><li>Business Feasibility Study</li><li>SWOT, PESTLE &amp; Competitor Analysis</li><li>Business Performance Evaluation</li><li>Business Expansion Strategy</li></ul>
+            <ul role="list"><li class="catalog-service-trigger-row"><button type="button" class="catalog-service-trigger" id="business-model-trigger" aria-controls="business-model-detail" aria-haspopup="dialog">Business Model Development</button></li><li>Business Plan Development</li><li>Corporate Strategy</li><li>Strategic Management</li><li>Business Growth Strategy</li><li>Business Feasibility Study</li><li>SWOT, PESTLE &amp; Competitor Analysis</li><li>Business Performance Evaluation</li><li>Business Expansion Strategy</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">02</span><span>Market Research &amp; Business Intelligence</span><span class="count">9 services</span></summary>
@@ -260,5 +300,83 @@
       </div>
     </section>
   </main>
+  <dialog class="workflow-dialog catalog-service-dialog" id="business-model-detail" aria-labelledby="business-model-title">
+    <div class="workflow-dialog-content catalog-service-scroll">
+      <button type="button" class="workflow-dialog-close" aria-label="Close service details" autofocus>×</button>
+      <h2 id="business-model-title">Business Model Development</h2>
+      <dl>
+        <div><dt>Service Name</dt><dd>Business Model Development</dd></div>
+        <div><dt>Service ID</dt><dd>HYD-A01-001</dd></div>
+        <div><dt>Main Division</dt><dd>Business &amp; Strategy Solutions</dd></div>
+        <div><dt>Service Category</dt><dd>Business Strategy &amp; Consulting</dd></div>
+        <div><dt>Service Type</dt><dd>Strategic Consulting</dd></div>
+      </dl>
+      <h3>Service Overview</h3>
+      <p>Develop structured business models that define value propositions, target customers, revenue streams, cost structures, and sustainable competitive advantages.</p>
+      <h3>Business Benefits</h3>
+      <ul class="catalog-service-benefits">
+        <li>Clear Business Direction &amp; Strategic Focus</li>
+        <li>Stronger Customer Value Proposition</li>
+        <li>Better Understanding of Target Markets</li>
+        <li>Improved Market Positioning</li>
+        <li>Diversified Revenue Opportunities</li>
+        <li>Improved Cost &amp; Resource Efficiency</li>
+        <li>Reduced Business Uncertainty</li>
+        <li>Stronger Competitive Advantages</li>
+        <li>Improved Profitability Potential</li>
+        <li>Better Investment &amp; Funding Readiness</li>
+        <li>Increased Business Scalability</li>
+        <li>Sustainable Long-Term Business Growth</li>
+        <li>More Effective Strategic Decision-Making</li>
+        <li>Improved Alignment Between Strategy &amp; Operations</li>
+      </ul>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.querySelector('#business-model-detail');
+      const trigger = document.querySelector('#business-model-trigger');
+      const scroll = dialog.querySelector('.catalog-service-scroll');
+      const closeButton = dialog.querySelector('.workflow-dialog-close');
+      let closeTimer;
+
+      function finishClose() {
+        clearTimeout(closeTimer);
+        dialog.close();
+        dialog.classList.remove('is-closing');
+      }
+
+      function closeDetails() {
+        if (!dialog.open || dialog.classList.contains('is-closing')) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          finishClose();
+          return;
+        }
+        dialog.classList.add('is-closing');
+        closeTimer = setTimeout(finishClose, 225);
+      }
+
+      trigger.addEventListener('click', () => {
+        dialog.showModal();
+        scroll.scrollTop = 0;
+      });
+      closeButton.addEventListener('click', closeDetails);
+      dialog.addEventListener('animationend', (event) => {
+        if (event.target === dialog && event.animationName === 'workflow-dialog-out') finishClose();
+      });
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDetails();
+      });
+      let pointerStartedOutside = false;
+      dialog.addEventListener('pointerdown', (event) => {
+        pointerStartedOutside = event.target === dialog;
+      });
+      dialog.addEventListener('click', (event) => {
+        if (pointerStartedOutside && event.target === dialog) closeDetails();
+        pointerStartedOutside = false;
+      });
+    })();
+  </script>
 </body>
 </html>
