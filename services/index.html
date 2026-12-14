@@ -29,7 +29,22 @@
     .catalog-category summary::marker { content: ""; }
     .catalog-category .count { color: var(--fg-300); font-size: .75rem; white-space: nowrap; }
     .catalog-category ul { display: grid; gap: .42rem; padding: 0 .85rem .85rem; color: var(--fg-200); list-style: none; }
-    .catalog-category li { min-width: 0; padding: .45rem .65rem; border-radius: .55rem; overflow-wrap: anywhere; }
+    .catalog-category li { min-width: 0; padding: .45rem .65rem; padding-inline-start: 1.45rem; border-radius: .55rem; overflow-wrap: anywhere; }
+    .catalog-category li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: .7rem;
+      inset-block-start: calc(.45rem + .62em);
+      inline-size: .32rem;
+      block-size: .32rem;
+      border-radius: 50%;
+      background: #1e90ff;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    @media (forced-colors: active) {
+      .catalog-category li::before { forced-color-adjust: none; background: CanvasText; }
+    }
     .catalog-footer { padding: 1.5rem 0 2rem; border-top: 1px solid #26364c; }
     @media (max-width: 420px) {
       .catalog-category summary { grid-template-columns: auto minmax(0,1fr); gap: .25rem .55rem; }
