@@ -105,7 +105,7 @@
       .catalog-service-dialog dl, .catalog-service-benefits { grid-template-columns: minmax(0, 1fr); }
     }
 
-    .catalog .catalog-service-models { margin-bottom: .65rem; }
+    .catalog .catalog-service-models { margin-bottom: .65rem; row-gap: clamp(1.3rem, 3.5vw, 1.75rem); }
     .catalog .catalog-service-models .workflow-title { font-size: clamp(1.25rem, 3vw, 1.6rem); text-align: center; }
     .catalog-service-models .workflow-read { text-decoration: none; }
     .catalog-service-models .workflow-track { animation-duration: 44s; }
@@ -115,7 +115,10 @@
     .catalog-service-models .workflow-window:focus-visible .workflow-track { animation: none; }
     .catalog-service-models .workflow-window:has(:focus-visible) .workflow-copy,
     .catalog-service-models .workflow-window:focus-visible .workflow-copy { display: none; }
-    .catalog-service-model-detail [lang="my"] { line-height: 1.9; }
+    .catalog-service-model-detail [lang="my"] {
+      margin-block-start: clamp(1.25rem, 3vw, 1.6rem);
+      line-height: 1.9;
+    }
     .catalog #service-models-title, .catalog-service-model-detail #service-model-detail-title { color: #fff; }
     @media (forced-colors: active) {
       .catalog #service-models-title, .catalog-service-model-detail #service-model-detail-title { color: CanvasText; }
