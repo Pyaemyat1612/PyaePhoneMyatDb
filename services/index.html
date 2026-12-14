@@ -28,25 +28,26 @@
     .catalog-category summary::-webkit-details-marker { display: none; }
     .catalog-category summary::marker { content: ""; }
     .catalog-category .count { color: var(--fg-300); font-size: .75rem; white-space: nowrap; }
-    .catalog-category ul { padding: .3rem 1.3rem .9rem 2.75rem; color: var(--fg-200); }
-    .catalog-category li { margin: .2rem 0; overflow-wrap: anywhere; }
+    .catalog-category ul { display: grid; gap: .42rem; padding: 0 .85rem .85rem; color: var(--fg-200); list-style: none; }
+    .catalog-category li { min-width: 0; padding: .45rem .65rem; border-radius: .55rem; overflow-wrap: anywhere; }
     .catalog-footer { padding: 1.5rem 0 2rem; border-top: 1px solid #26364c; }
     @media (max-width: 420px) {
       .catalog-category summary { grid-template-columns: auto minmax(0,1fr); gap: .25rem .55rem; }
       .catalog-category .count { grid-column: 2; }
     }
-    .catalog .catalog-division { position: relative; background: transparent; border: 1px solid rgba(30,144,255,.35); }
+    .catalog :is(.catalog-division, .catalog-category, .catalog-category li) { position: relative; background: transparent; border: 1px solid rgba(30,144,255,.35); }
     @supports (mask-composite: exclude) {
-      .catalog .catalog-division { border-color: transparent; }
-      .catalog .catalog-division::after {
+      .catalog :is(.catalog-division, .catalog-category, .catalog-category li) { border-color: transparent; }
+      .catalog :is(.catalog-division, .catalog-category, .catalog-category li)::after {
         content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
         background: conic-gradient(from var(--portfolio-card-neon-angle), rgba(30,144,255,.27) 0deg 285deg, #1e90ff 342deg, #9be1ff 351deg, rgba(30,144,255,.27) 360deg);
         mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
         animation: portfolio-card-neon-lap 8.5s linear infinite;
       }
-      .catalog .catalog-division:nth-child(even)::after { animation-delay: -2.8s; }
-      @media (prefers-reduced-motion: reduce) { .catalog .catalog-division::after { animation: none; background: rgba(30,144,255,.46); } }
-      @media (forced-colors: active) { .catalog .catalog-division { border-color: CanvasText; } .catalog .catalog-division::after { display: none; } }
+      .catalog :is(.catalog-division, .catalog-category, .catalog-category li):nth-child(even)::after { animation-delay: -2.8s; }
+      .catalog .catalog-category li::after { opacity: .72; }
+      @media (prefers-reduced-motion: reduce) { .catalog :is(.catalog-division, .catalog-category, .catalog-category li)::after { animation: none; background: rgba(30,144,255,.46); } }
+      @media (forced-colors: active) { .catalog :is(.catalog-division, .catalog-category, .catalog-category li) { border-color: CanvasText; } .catalog :is(.catalog-division, .catalog-category, .catalog-category li)::after { display: none; } }
     }
   </style>
 </head>
@@ -90,23 +91,23 @@
         <div class="catalog-categories">
           <details class="catalog-category">
             <summary><span class="number">01</span><span>Business Strategy &amp; Consulting</span><span class="count">9 services</span></summary>
-            <ul><li>Business Model Development</li><li>Business Plan Development</li><li>Corporate Strategy</li><li>Strategic Management</li><li>Business Growth Strategy</li><li>Business Feasibility Study</li><li>SWOT, PESTLE &amp; Competitor Analysis</li><li>Business Performance Evaluation</li><li>Business Expansion Strategy</li></ul>
+            <ul role="list"><li>Business Model Development</li><li>Business Plan Development</li><li>Corporate Strategy</li><li>Strategic Management</li><li>Business Growth Strategy</li><li>Business Feasibility Study</li><li>SWOT, PESTLE &amp; Competitor Analysis</li><li>Business Performance Evaluation</li><li>Business Expansion Strategy</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">02</span><span>Market Research &amp; Business Intelligence</span><span class="count">9 services</span></summary>
-            <ul><li>Market Research</li><li>Industry Analysis</li><li>Competitor Benchmarking</li><li>Customer Research</li><li>Customer Segmentation</li><li>Consumer Behavior Analysis</li><li>Market Opportunity Analysis</li><li>Market Trend Analysis</li><li>Product &amp; Service Research</li></ul>
+            <ul role="list"><li>Market Research</li><li>Industry Analysis</li><li>Competitor Benchmarking</li><li>Customer Research</li><li>Customer Segmentation</li><li>Consumer Behavior Analysis</li><li>Market Opportunity Analysis</li><li>Market Trend Analysis</li><li>Product &amp; Service Research</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">03</span><span>Business Development &amp; Sales Solutions</span><span class="count">9 services</span></summary>
-            <ul><li>Business Development Strategy</li><li>Sales Strategy &amp; Planning</li><li>Sales Pipeline Development</li><li>Lead Generation Strategy</li><li>Customer Acquisition Strategy</li><li>Sales Funnel Optimization</li><li>Partnership Development</li><li>B2B &amp; B2C Sales Solutions</li><li>Customer Retention Strategy</li></ul>
+            <ul role="list"><li>Business Development Strategy</li><li>Sales Strategy &amp; Planning</li><li>Sales Pipeline Development</li><li>Lead Generation Strategy</li><li>Customer Acquisition Strategy</li><li>Sales Funnel Optimization</li><li>Partnership Development</li><li>B2B &amp; B2C Sales Solutions</li><li>Customer Retention Strategy</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">04</span><span>Business Operations &amp; Management Solutions</span><span class="count">9 services</span></summary>
-            <ul><li>Business Process Management</li><li>SOP Development</li><li>Workflow Optimization</li><li>Organizational Structure Development</li><li>Departmental Management Framework</li><li>KPI &amp; OKR Development</li><li>Project Management Consulting</li><li>Business Productivity Improvement</li><li>Business Risk Management Framework</li></ul>
+            <ul role="list"><li>Business Process Management</li><li>SOP Development</li><li>Workflow Optimization</li><li>Organizational Structure Development</li><li>Departmental Management Framework</li><li>KPI &amp; OKR Development</li><li>Project Management Consulting</li><li>Business Productivity Improvement</li><li>Business Risk Management Framework</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">05</span><span>Financial &amp; Business Performance Analytics</span><span class="count">8 services</span></summary>
-            <ul><li>Business Budget Planning</li><li>Revenue &amp; Expense Analysis</li><li>Cost Analysis</li><li>Profitability Analysis</li><li>Financial Dashboard Development</li><li>Cash Flow Analysis</li><li>ROI &amp; Performance Measurement</li><li>Business Forecasting Models</li></ul>
+            <ul role="list"><li>Business Budget Planning</li><li>Revenue &amp; Expense Analysis</li><li>Cost Analysis</li><li>Profitability Analysis</li><li>Financial Dashboard Development</li><li>Cash Flow Analysis</li><li>ROI &amp; Performance Measurement</li><li>Business Forecasting Models</li></ul>
           </details>
         </div>
       </section>
@@ -116,27 +117,27 @@
         <div class="catalog-categories">
           <details class="catalog-category">
             <summary><span class="number">06</span><span>Brand Strategy &amp; Management</span><span class="count">11 services</span></summary>
-            <ul><li>Brand Strategy</li><li>Brand Positioning</li><li>Brand Architecture</li><li>Brand Naming</li><li>Brand Personality</li><li>Brand Purpose, Vision &amp; Mission</li><li>Brand Story &amp; Philosophy</li><li>Brand Messaging</li><li>Brand Audit</li><li>Rebranding Strategy</li><li>Brand Management</li></ul>
+            <ul role="list"><li>Brand Strategy</li><li>Brand Positioning</li><li>Brand Architecture</li><li>Brand Naming</li><li>Brand Personality</li><li>Brand Purpose, Vision &amp; Mission</li><li>Brand Story &amp; Philosophy</li><li>Brand Messaging</li><li>Brand Audit</li><li>Rebranding Strategy</li><li>Brand Management</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">07</span><span>Visual Identity &amp; Corporate Design</span><span class="count">10 services</span></summary>
-            <ul><li>Logo Design</li><li>Visual Identity System</li><li>Corporate Identity Design</li><li>Brand Guidelines Book</li><li>Brand Color System</li><li>Typography System</li><li>Iconography Design</li><li>Business Card Design</li><li>Corporate Stationery Design</li><li>Brand Mascot Design</li></ul>
+            <ul role="list"><li>Logo Design</li><li>Visual Identity System</li><li>Corporate Identity Design</li><li>Brand Guidelines Book</li><li>Brand Color System</li><li>Typography System</li><li>Iconography Design</li><li>Business Card Design</li><li>Corporate Stationery Design</li><li>Brand Mascot Design</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">08</span><span>Graphic Design &amp; Creative Solutions</span><span class="count">10 services</span></summary>
-            <ul><li>Social Media Design</li><li>Advertising Design</li><li>Poster &amp; Banner Design</li><li>Company Profile Design</li><li>Brochure &amp; Catalogue Design</li><li>Presentation Design</li><li>Infographic Design</li><li>Packaging &amp; Label Design</li><li>Product Mockup Design</li><li>Creative Campaign Design</li></ul>
+            <ul role="list"><li>Social Media Design</li><li>Advertising Design</li><li>Poster &amp; Banner Design</li><li>Company Profile Design</li><li>Brochure &amp; Catalogue Design</li><li>Presentation Design</li><li>Infographic Design</li><li>Packaging &amp; Label Design</li><li>Product Mockup Design</li><li>Creative Campaign Design</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">09</span><span>Photography &amp; Media Production</span><span class="count">10 services</span></summary>
-            <ul><li>Corporate Photography</li><li>Product Photography</li><li>Commercial Photography</li><li>Corporate Videography</li><li>Product Video Production</li><li>Advertising Video Production</li><li>Documentary Production</li><li>Video Editing</li><li>Color Grading</li><li>Short-form Video Production</li></ul>
+            <ul role="list"><li>Corporate Photography</li><li>Product Photography</li><li>Commercial Photography</li><li>Corporate Videography</li><li>Product Video Production</li><li>Advertising Video Production</li><li>Documentary Production</li><li>Video Editing</li><li>Color Grading</li><li>Short-form Video Production</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">10</span><span>Motion Graphics &amp; 3D Creative Solutions</span><span class="count">10 services</span></summary>
-            <ul><li>Motion Graphics</li><li>Logo Animation</li><li>2D Animation</li><li>3D Animation</li><li>3D Character Design</li><li>Brand Mascot Animation</li><li>3D Product Visualization</li><li>CGI Advertising</li><li>Visual Effects (VFX)</li><li>AI-Assisted Image &amp; Video Production</li></ul>
+            <ul role="list"><li>Motion Graphics</li><li>Logo Animation</li><li>2D Animation</li><li>3D Animation</li><li>3D Character Design</li><li>Brand Mascot Animation</li><li>3D Product Visualization</li><li>CGI Advertising</li><li>Visual Effects (VFX)</li><li>AI-Assisted Image &amp; Video Production</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">11</span><span>Printing, Packaging &amp; Corporate Merchandise</span><span class="count">10 services</span></summary>
-            <ul><li>Corporate Printing Coordination</li><li>Company Profile Printing</li><li>Business Card Printing</li><li>Product Packaging</li><li>Signage &amp; Billboard Design</li><li>Exhibition Booth Design</li><li>Corporate Uniform Design</li><li>Promotional Merchandise</li><li>NFC Business Card Solutions</li><li>Corporate Gift Design</li></ul>
+            <ul role="list"><li>Corporate Printing Coordination</li><li>Company Profile Printing</li><li>Business Card Printing</li><li>Product Packaging</li><li>Signage &amp; Billboard Design</li><li>Exhibition Booth Design</li><li>Corporate Uniform Design</li><li>Promotional Merchandise</li><li>NFC Business Card Solutions</li><li>Corporate Gift Design</li></ul>
           </details>
         </div>
       </section>
@@ -146,31 +147,31 @@
         <div class="catalog-categories">
           <details class="catalog-category">
             <summary><span class="number">12</span><span>Integrated Marketing Strategy</span><span class="count">10 services</span></summary>
-            <ul><li>Marketing Strategy Development</li><li>SOSTAC Marketing Planning</li><li>Integrated Marketing Communications</li><li>Annual Marketing Plan</li><li>Marketing Campaign Planning</li><li>Go-to-Market Strategy</li><li>Product Launch Strategy</li><li>Marketing Budget Planning</li><li>Customer Journey Mapping</li><li>Marketing Performance Management</li></ul>
+            <ul role="list"><li>Marketing Strategy Development</li><li>SOSTAC Marketing Planning</li><li>Integrated Marketing Communications</li><li>Annual Marketing Plan</li><li>Marketing Campaign Planning</li><li>Go-to-Market Strategy</li><li>Product Launch Strategy</li><li>Marketing Budget Planning</li><li>Customer Journey Mapping</li><li>Marketing Performance Management</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">13</span><span>Digital Marketing &amp; Social Media</span><span class="count">10 services</span></summary>
-            <ul><li>Digital Marketing Strategy</li><li>Facebook Page Management</li><li>Instagram Marketing</li><li>TikTok Marketing</li><li>LinkedIn Marketing</li><li>YouTube Marketing</li><li>Social Media Strategy</li><li>Community Management</li><li>Social Media Monitoring</li><li>Social Media Reporting</li></ul>
+            <ul role="list"><li>Digital Marketing Strategy</li><li>Facebook Page Management</li><li>Instagram Marketing</li><li>TikTok Marketing</li><li>LinkedIn Marketing</li><li>YouTube Marketing</li><li>Social Media Strategy</li><li>Community Management</li><li>Social Media Monitoring</li><li>Social Media Reporting</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">14</span><span>Performance Marketing &amp; Media Buying</span><span class="count">11 services</span></summary>
-            <ul><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>YouTube Ads</li><li>LinkedIn Ads</li><li>Digital Media Planning</li><li>Digital Media Buying</li><li>Audience Research &amp; Targeting</li><li>Retargeting Campaigns</li><li>Conversion Rate Optimization</li><li>CPA, ROAS &amp; ROI Optimization</li></ul>
+            <ul role="list"><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>YouTube Ads</li><li>LinkedIn Ads</li><li>Digital Media Planning</li><li>Digital Media Buying</li><li>Audience Research &amp; Targeting</li><li>Retargeting Campaigns</li><li>Conversion Rate Optimization</li><li>CPA, ROAS &amp; ROI Optimization</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">15</span><span>SEO &amp; Search Visibility Solutions</span><span class="count">11 services</span></summary>
-            <ul><li>Search Engine Optimization (SEO)</li><li>Keyword Research</li><li>On-Page SEO</li><li>Off-Page SEO</li><li>Technical SEO</li><li>Local SEO</li><li>E-commerce SEO</li><li>SEO Content Strategy</li><li>Generative Engine Optimization (GEO)</li><li>Answer Engine Optimization (AEO)</li><li>Search Performance Reporting</li></ul>
+            <ul role="list"><li>Search Engine Optimization (SEO)</li><li>Keyword Research</li><li>On-Page SEO</li><li>Off-Page SEO</li><li>Technical SEO</li><li>Local SEO</li><li>E-commerce SEO</li><li>SEO Content Strategy</li><li>Generative Engine Optimization (GEO)</li><li>Answer Engine Optimization (AEO)</li><li>Search Performance Reporting</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">16</span><span>Content Marketing &amp; Copywriting</span><span class="count">11 services</span></summary>
-            <ul><li>Content Strategy</li><li>Content Calendar Development</li><li>Social Media Content Writing</li><li>Website Copywriting</li><li>Advertising Copywriting</li><li>Blog &amp; Article Writing</li><li>Corporate Content Writing</li><li>Storytelling Content</li><li>Video Script Writing</li><li>Email Copywriting</li><li>Bilingual Content Development</li></ul>
+            <ul role="list"><li>Content Strategy</li><li>Content Calendar Development</li><li>Social Media Content Writing</li><li>Website Copywriting</li><li>Advertising Copywriting</li><li>Blog &amp; Article Writing</li><li>Corporate Content Writing</li><li>Storytelling Content</li><li>Video Script Writing</li><li>Email Copywriting</li><li>Bilingual Content Development</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">17</span><span>PR, Influencer &amp; Event Marketing</span><span class="count">10 services</span></summary>
-            <ul><li>Public Relations Strategy</li><li>Corporate Communication</li><li>Media Relations</li><li>Influencer Marketing</li><li>KOL Marketing</li><li>Event Marketing</li><li>Exhibition Marketing</li><li>Sponsorship Marketing</li><li>Online Reputation Management</li><li>Crisis Communication Planning</li></ul>
+            <ul role="list"><li>Public Relations Strategy</li><li>Corporate Communication</li><li>Media Relations</li><li>Influencer Marketing</li><li>KOL Marketing</li><li>Event Marketing</li><li>Exhibition Marketing</li><li>Sponsorship Marketing</li><li>Online Reputation Management</li><li>Crisis Communication Planning</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">18</span><span>E-commerce &amp; Customer Growth Solutions</span><span class="count">10 services</span></summary>
-            <ul><li>E-commerce Business Strategy</li><li>Online Store Management</li><li>Product Listing Optimization</li><li>Marketplace Marketing</li><li>Customer Experience Strategy</li><li>Email Marketing</li><li>Customer Loyalty Programs</li><li>Customer Retention Campaigns</li><li>Affiliate Marketing</li><li>Conversion Funnel Optimization</li></ul>
+            <ul role="list"><li>E-commerce Business Strategy</li><li>Online Store Management</li><li>Product Listing Optimization</li><li>Marketplace Marketing</li><li>Customer Experience Strategy</li><li>Email Marketing</li><li>Customer Loyalty Programs</li><li>Customer Retention Campaigns</li><li>Affiliate Marketing</li><li>Conversion Funnel Optimization</li></ul>
           </details>
         </div>
       </section>
@@ -180,27 +181,27 @@
         <div class="catalog-categories">
           <details class="catalog-category">
             <summary><span class="number">19</span><span>Website Design &amp; Development</span><span class="count">12 services</span></summary>
-            <ul><li>Corporate Website</li><li>Business Website</li><li>Portfolio Website</li><li>E-commerce Website</li><li>Landing Page Development</li><li>Educational Website</li><li>Booking Website</li><li>Membership Website</li><li>CMS Development</li><li>Website Redesign</li><li>Website Maintenance</li><li>Responsive Web Development</li></ul>
+            <ul role="list"><li>Corporate Website</li><li>Business Website</li><li>Portfolio Website</li><li>E-commerce Website</li><li>Landing Page Development</li><li>Educational Website</li><li>Booking Website</li><li>Membership Website</li><li>CMS Development</li><li>Website Redesign</li><li>Website Maintenance</li><li>Responsive Web Development</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">20</span><span>Software &amp; Application Development</span><span class="count">12 services</span></summary>
-            <ul><li>Custom Software Development</li><li>Web Application Development</li><li>Mobile Application Development</li><li>Desktop Software Development</li><li>SaaS Platform Development</li><li>Database Development</li><li>Backend Development</li><li>Frontend Development</li><li>Full-Stack Development</li><li>API Development &amp; Integration</li><li>Software Testing &amp; Quality Assurance</li><li>Software Maintenance</li></ul>
+            <ul role="list"><li>Custom Software Development</li><li>Web Application Development</li><li>Mobile Application Development</li><li>Desktop Software Development</li><li>SaaS Platform Development</li><li>Database Development</li><li>Backend Development</li><li>Frontend Development</li><li>Full-Stack Development</li><li>API Development &amp; Integration</li><li>Software Testing &amp; Quality Assurance</li><li>Software Maintenance</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">21</span><span>UI/UX &amp; Digital Product Design</span><span class="count">11 services</span></summary>
-            <ul><li>User Interface Design</li><li>User Experience Design</li><li>User Research</li><li>User Journey Mapping</li><li>Wireframing</li><li>Prototyping</li><li>Mobile App Design</li><li>Web Application Design</li><li>Dashboard Interface Design</li><li>Digital Design System</li><li>Usability Testing</li></ul>
+            <ul role="list"><li>User Interface Design</li><li>User Experience Design</li><li>User Research</li><li>User Journey Mapping</li><li>Wireframing</li><li>Prototyping</li><li>Mobile App Design</li><li>Web Application Design</li><li>Dashboard Interface Design</li><li>Digital Design System</li><li>Usability Testing</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">22</span><span>Enterprise &amp; Business Management Systems</span><span class="count">14 services</span></summary>
-            <ul><li>ERP: Enterprise Resource Planning</li><li>CRM: Customer Relationship Management</li><li>HRM: Human Resource Management</li><li>POS: Point of Sale System</li><li>PMS: Project Management System</li><li>IMS: Inventory Management System</li><li>DMS: Document Management System</li><li>HMS: Hotel Management System</li><li>LMS: Learning Management System</li><li>WMS: Warehouse Management System</li><li>TMS: Transportation Management System</li><li>CMS: Content Management System</li><li>Accounting System: Finance &amp; Accounting Management</li><li>NFC System: Payment, Identification &amp; Attendance Solutions</li></ul>
+            <ul role="list"><li>ERP: Enterprise Resource Planning</li><li>CRM: Customer Relationship Management</li><li>HRM: Human Resource Management</li><li>POS: Point of Sale System</li><li>PMS: Project Management System</li><li>IMS: Inventory Management System</li><li>DMS: Document Management System</li><li>HMS: Hotel Management System</li><li>LMS: Learning Management System</li><li>WMS: Warehouse Management System</li><li>TMS: Transportation Management System</li><li>CMS: Content Management System</li><li>Accounting System: Finance &amp; Accounting Management</li><li>NFC System: Payment, Identification &amp; Attendance Solutions</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">23</span><span>IT Infrastructure &amp; Cloud Solutions</span><span class="count">12 services</span></summary>
-            <ul><li>IT Infrastructure Consulting</li><li>Cloud Computing Solutions</li><li>Web Hosting</li><li>Domain Management</li><li>Cloud Server Deployment</li><li>Network Solutions</li><li>Business Email Solutions</li><li>Database Administration</li><li>Server Management</li><li>Backup &amp; Recovery Solutions</li><li>DevOps &amp; Deployment</li><li>IT Support &amp; Maintenance</li></ul>
+            <ul role="list"><li>IT Infrastructure Consulting</li><li>Cloud Computing Solutions</li><li>Web Hosting</li><li>Domain Management</li><li>Cloud Server Deployment</li><li>Network Solutions</li><li>Business Email Solutions</li><li>Database Administration</li><li>Server Management</li><li>Backup &amp; Recovery Solutions</li><li>DevOps &amp; Deployment</li><li>IT Support &amp; Maintenance</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">24</span><span>Cybersecurity &amp; Information Security</span><span class="count">10 services</span></summary>
-            <ul><li>Website Security</li><li>Application Security</li><li>Network Security</li><li>Data Protection Solutions</li><li>Identity &amp; Access Management</li><li>Security Awareness Training</li><li>Security Assessment</li><li>Vulnerability Management</li><li>Disaster Recovery Planning</li><li>Information Security Consulting</li></ul>
+            <ul role="list"><li>Website Security</li><li>Application Security</li><li>Network Security</li><li>Data Protection Solutions</li><li>Identity &amp; Access Management</li><li>Security Awareness Training</li><li>Security Assessment</li><li>Vulnerability Management</li><li>Disaster Recovery Planning</li><li>Information Security Consulting</li></ul>
           </details>
         </div>
       </section>
@@ -210,15 +211,15 @@
         <div class="catalog-categories">
           <details class="catalog-category">
             <summary><span class="number">25</span><span>Artificial Intelligence &amp; AI Agent Solutions</span><span class="count">12 services</span></summary>
-            <ul><li>Custom AI Agent Development</li><li>AI Chatbot Development</li><li>AI Customer Service Assistant</li><li>AI Sales Agent</li><li>AI Marketing Agent</li><li>AI Research Agent</li><li>AI Content Assistant</li><li>AI Business Assistant</li><li>AI Knowledge Base</li><li>AI Document Processing</li><li>AI Integration with ERP &amp; CRM</li><li>Multi-Agent Systems</li></ul>
+            <ul role="list"><li>Custom AI Agent Development</li><li>AI Chatbot Development</li><li>AI Customer Service Assistant</li><li>AI Sales Agent</li><li>AI Marketing Agent</li><li>AI Research Agent</li><li>AI Content Assistant</li><li>AI Business Assistant</li><li>AI Knowledge Base</li><li>AI Document Processing</li><li>AI Integration with ERP &amp; CRM</li><li>Multi-Agent Systems</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">26</span><span>Business Process &amp; Marketing Automation</span><span class="count">12 services</span></summary>
-            <ul><li>Workflow Automation</li><li>n8n Automation Solutions</li><li>Marketing Automation</li><li>Sales Automation</li><li>CRM Automation</li><li>Customer Service Automation</li><li>Email Automation</li><li>Report Automation</li><li>Invoice &amp; Document Automation</li><li>Approval Workflow Automation</li><li>Robotic Process Automation (RPA)</li><li>Cross-Platform System Integration</li></ul>
+            <ul role="list"><li>Workflow Automation</li><li>n8n Automation Solutions</li><li>Marketing Automation</li><li>Sales Automation</li><li>CRM Automation</li><li>Customer Service Automation</li><li>Email Automation</li><li>Report Automation</li><li>Invoice &amp; Document Automation</li><li>Approval Workflow Automation</li><li>Robotic Process Automation (RPA)</li><li>Cross-Platform System Integration</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">27</span><span>Data Analytics &amp; Business Intelligence</span><span class="count">13 services</span></summary>
-            <ul><li>Business Data Analysis</li><li>Marketing Data Analysis</li><li>Sales Data Analysis</li><li>Financial Data Analysis</li><li>Operational Data Analysis</li><li>Customer Data Analysis</li><li>Power BI Dashboard Development</li><li>Looker Studio Dashboard</li><li>Excel &amp; Google Sheets Solutions</li><li>Data Visualization</li><li>Data Warehouse Solutions</li><li>Predictive Analytics</li><li>KPI Monitoring Systems</li></ul>
+            <ul role="list"><li>Business Data Analysis</li><li>Marketing Data Analysis</li><li>Sales Data Analysis</li><li>Financial Data Analysis</li><li>Operational Data Analysis</li><li>Customer Data Analysis</li><li>Power BI Dashboard Development</li><li>Looker Studio Dashboard</li><li>Excel &amp; Google Sheets Solutions</li><li>Data Visualization</li><li>Data Warehouse Solutions</li><li>Predictive Analytics</li><li>KPI Monitoring Systems</li></ul>
           </details>
         </div>
       </section>
@@ -228,15 +229,15 @@
         <div class="catalog-categories">
           <details class="catalog-category">
             <summary><span class="number">28</span><span>Digital Transformation Consulting</span><span class="count">10 services</span></summary>
-            <ul><li>Digital Transformation Strategy</li><li>Digital Readiness Assessment</li><li>Technology Roadmap Development</li><li>Digital Business Model Development</li><li>Paperless Office Solutions</li><li>Smart Office Solutions</li><li>Digital Workplace Solutions</li><li>Enterprise System Implementation</li><li>Legacy System Modernization</li><li>Change Management</li></ul>
+            <ul role="list"><li>Digital Transformation Strategy</li><li>Digital Readiness Assessment</li><li>Technology Roadmap Development</li><li>Digital Business Model Development</li><li>Paperless Office Solutions</li><li>Smart Office Solutions</li><li>Digital Workplace Solutions</li><li>Enterprise System Implementation</li><li>Legacy System Modernization</li><li>Change Management</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">29</span><span>Professional Training &amp; Development</span><span class="count">11 services</span></summary>
-            <ul><li>Business Management Training</li><li>Branding &amp; Design Training</li><li>Digital Marketing Training</li><li>SEO &amp; SEM Training</li><li>Data Analytics Training</li><li>Power BI Training</li><li>AI Tools Training</li><li>AI Agent &amp; Automation Training</li><li>Website &amp; Software Training</li><li>Corporate Digital Literacy Training</li><li>Customized Corporate Workshops</li></ul>
+            <ul role="list"><li>Business Management Training</li><li>Branding &amp; Design Training</li><li>Digital Marketing Training</li><li>SEO &amp; SEM Training</li><li>Data Analytics Training</li><li>Power BI Training</li><li>AI Tools Training</li><li>AI Agent &amp; Automation Training</li><li>Website &amp; Software Training</li><li>Corporate Digital Literacy Training</li><li>Customized Corporate Workshops</li></ul>
           </details>
           <details class="catalog-category">
             <summary><span class="number">30</span><span>Managed Services &amp; Outsourcing</span><span class="count">10 services</span></summary>
-            <ul><li>Outsourced Marketing Department</li><li>Outsourced Creative Department</li><li>Outsourced IT Department</li><li>Dedicated Developer Services</li><li>Dedicated Graphic Designer Services</li><li>Dedicated Marketing Specialist Services</li><li>Virtual Business Support</li><li>Monthly Digital Management Services</li><li>Website &amp; Software Maintenance</li><li>Long-Term Business Support</li></ul>
+            <ul role="list"><li>Outsourced Marketing Department</li><li>Outsourced Creative Department</li><li>Outsourced IT Department</li><li>Dedicated Developer Services</li><li>Dedicated Graphic Designer Services</li><li>Dedicated Marketing Specialist Services</li><li>Virtual Business Support</li><li>Monthly Digital Management Services</li><li>Website &amp; Software Maintenance</li><li>Long-Term Business Support</li></ul>
           </details>
         </div>
       </section>
