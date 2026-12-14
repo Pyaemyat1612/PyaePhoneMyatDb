@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Services &amp; Business Solutions | Hydrogen</title>
   <meta name="description" content="Explore six Hydrogen divisions, 30 categories, and 317 service items in the Services &amp; Business Solutions index.">
-  <link rel="stylesheet" href="../styles.css?v=project-sonic-badges-v1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
   <style>
     .catalog .hydrogen-service-stats { margin: 1.3rem 0 0; }
     .catalog .hydrogen-service-stats .stat-icon { background: transparent; color: #518ac4; }
     .catalog .hydrogen-service-stats .stat-num { color: var(--fg-50); margin: 0; }
     .catalog .hydrogen-service-stats .stat-label { margin-top: .1rem; font-size: clamp(.72rem, 2.65vw, 1rem); }
-    .catalog { max-width: 70rem; margin: auto; padding: clamp(1rem,4vw,3rem); }
     .catalog-header { padding: 1rem 0 2rem; }
     .catalog h1 { margin-top: 1.4rem; font: 700 clamp(1.9rem,5.6vw,3.5rem)/1.15 var(--font-heading); color: #fff; }
     .catalog h1 span,.catalog .kicker,.catalog .number { color: #1e90ff; }
@@ -52,10 +52,12 @@
   </style>
 </head>
 <body>
-  <main class="catalog">
+  <main class="catalog" id="main-content">
+    <section aria-labelledby="services-title">
+      <div class="container">
     <header class="catalog-header">
       <a class="btn btn-secondary btn-sm" href="../#hydrogen-services">Back to Portfolio</a>
-      <h1>Services &amp; Business <span>Solutions</span></h1>
+      <h1 id="services-title">Services &amp; Business <span>Solutions</span></h1>
       <p>Explore Hydrogen’s service catalog. Select a category to see its services.</p>
       <div class="stats-grid hydrogen-service-stats" role="group" aria-label="Hydrogen service portfolio at a glance">
           <div class="stat-card">
@@ -240,6 +242,8 @@
         </div>
       </section>
     <footer class="catalog-footer"><a class="btn btn-primary" href="../#contact">Get in Touch</a></footer>
+      </div>
+    </section>
   </main>
 </body>
 </html>
