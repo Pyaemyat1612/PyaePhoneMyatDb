@@ -44,6 +44,44 @@
       letter-spacing: 0;
       white-space: nowrap;
     }
+    #hydrogen-services .hydrogen-service-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .75rem;
+    }
+    #hydrogen-services .hydrogen-service-card {
+      min-width: 0;
+      padding: clamp(1rem, 2.25vw, 1.4rem);
+      border: 1px solid rgba(141, 160, 189, .24);
+      border-radius: .85rem;
+      background: #121a28;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    #hydrogen-services .hydrogen-service-division {
+      color: #7dc6ff;
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    #hydrogen-services .hydrogen-service-card h3 {
+      color: var(--fg-50);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    #hydrogen-services .hydrogen-service-count {
+      color: var(--fg-300);
+      font-size: .875rem;
+      margin-block-start: auto;
+    }
+    @media (min-width: 620px) {
+      #hydrogen-services .hydrogen-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      #hydrogen-services .hydrogen-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -1000,6 +1038,38 @@
           <div class="badge badge-primary"><i class="ri-folder-3-line" aria-hidden="true"></i> What we offer</div>
           <h2 class="section-title" id="hydrogen-services-title">Services &amp; Business <span style="color: #1e90ff">Solutions</span></h2>
           <p class="section-desc">Through Hydrogen, I bring together business strategy, branding, marketing, technology, artificial intelligence, and digital transformation to help businesses build stronger brands, optimize operations, accelerate growth, and achieve measurable results.</p>
+        </div>
+        <div class="hydrogen-service-grid">
+          <article class="hydrogen-service-card">
+            <p class="hydrogen-service-division">Division A</p>
+            <h3>Business &amp; Strategy Solutions</h3>
+            <p class="hydrogen-service-count">5 Service Categories</p>
+          </article>
+          <article class="hydrogen-service-card">
+            <p class="hydrogen-service-division">Division B</p>
+            <h3>Branding &amp; Creative Solutions</h3>
+            <p class="hydrogen-service-count">6 Service Categories</p>
+          </article>
+          <article class="hydrogen-service-card">
+            <p class="hydrogen-service-division">Division C</p>
+            <h3>Marketing &amp; Growth Solutions</h3>
+            <p class="hydrogen-service-count">7 Service Categories</p>
+          </article>
+          <article class="hydrogen-service-card">
+            <p class="hydrogen-service-division">Division D</p>
+            <h3>Technology &amp; IT Solutions</h3>
+            <p class="hydrogen-service-count">6 Service Categories</p>
+          </article>
+          <article class="hydrogen-service-card">
+            <p class="hydrogen-service-division">Division E</p>
+            <h3>AI, Data &amp; Automation Solutions</h3>
+            <p class="hydrogen-service-count">3 Service Categories</p>
+          </article>
+          <article class="hydrogen-service-card">
+            <p class="hydrogen-service-division">Division F</p>
+            <h3>Digital Transformation &amp; Professional Solutions</h3>
+            <p class="hydrogen-service-count">3 Service Categories</p>
+          </article>
         </div>
       </div>
     </section>
