@@ -28,6 +28,11 @@
       #site-header .nav-contact:hover,
       #site-header .nav-contact:focus-visible { background: var(--primary-600); color: #fff; }
     }
+    /* Light blue glass tint on the featured Founder card only. */
+    #hydrogen-founder .timeline-card {
+      background: linear-gradient(110deg, rgba(4, 9, 26, .06), rgba(30, 144, 255, .075));
+    }
+    #hydrogen-founder { scroll-margin-top: calc(var(--header-height, 4rem) + 1rem); }
   </style>
 </head>
 <body>
@@ -962,7 +967,7 @@
           <div class="timeline-dot-wrap" aria-hidden="true">
             <div class="timeline-dot"></div>
           </div>
-          <div class="timeline-card" style="background: transparent">
+          <div class="timeline-card">
             <div class="timeline-card-top">
               <h2 class="timeline-role" id="hydrogen-founder-title">Founder of Hydrogen Company ( Business &amp; Digital Solution )</h2>
               <div class="timeline-meta">
